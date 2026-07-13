@@ -1,10 +1,20 @@
 // api/send-application.js
 // Vercel Serverless Function — runs ONLY on the server, never sent to the browser.
 //
-// Required environment variables (set in Vercel Dashboard → Project → Settings →
-// Environment Variables — NEVER put these values directly in this file):
-//   TELEGRAM_BOT_TOKEN  → your bot token from @BotFather
-//   TELEGRAM_CHAT_IDS   → comma-separated chat ids, e.g. "6649934046,8101060085"
+// Ikkita usuldan biri bilan sozlanadi:
+//   1) Vercel Dashboard → Settings → Environment Variables (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_IDS)
+//   2) api/config.js fayli (config.example.js'dan nusxalab, .gitignore'da qoladi,
+//      va saytni "vercel --prod" CLI orqali kompyuteringizdan deploy qilganda ishlaydi)
+//
+// Environment variable topilsa — o'sha ustunlik qiladi; bo'lmasa config.js'ga qaraladi.
+
+let fileConfig = {};
+try {
+  fileConfig = require('./config');
+} catch (e) {
+  // config.js yo'q — muammo emas, environment variables ishlatiladi
+  fileConfig = {};
+}
 
 const COURSES = [
   'IT Foundation',
@@ -80,8 +90,8 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatIds = (process.env.TELEGRAM_CHAT_IDS || '')
+  const token = process.env.TELEGRAM_BOT_TOKEN || fileConfig.TELEGRAM_BOT_TOKEN;
+  const chatIds = (process.env.TELEGRAM_CHAT_IDS || fileConfig.TELEGRAM_CHAT_IDS || '')
     .split(',')
     .map((id) => id.trim())
     .filter(Boolean);
