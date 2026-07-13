@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1730163984773987');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1730163984773987&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>English Dom IT Academy — Kelajagingizni bugun yozing</title>
@@ -395,13 +412,61 @@
     </div>
   </section>
 
-  <!-- TRIAL BANNER -->
+  <!-- TRIAL BANNER / FORM -->
   <section id="trial">
     <div class="container">
       <div class="trial-banner reveal">
-        <h2 class="display">Birinchi dars — mutlaqo bepul</h2>
-        <p>Mentorlar bilan tanishing, dars jarayonini ko'ring va shundan keyingina kursga yozilish haqida qaror qabul qiling.</p>
-        <a href="tel:+998940450760" class="btn btn-primary">Bepul sinov darsiga yozilish</a>
+
+        <form id="trialForm" class="trial-form" novalidate>
+          <h2 class="display">Birinchi dars — mutlaqo bepul</h2>
+          <p>Ism va telefon raqamingizni qoldiring — mentorimiz qo'ng'iroq qilib, qulay vaqtni birga belgilaymiz.</p>
+
+          <!-- honeypot: bots fill hidden fields, real users never see this -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="trialWebsite">Saytingiz</label>
+            <input type="text" id="trialWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="trialName">Ismingiz</label>
+              <input type="text" id="trialName" name="name" placeholder="Ism Familiya" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="trialPhone">Telefon raqam</label>
+              <input type="tel" id="trialPhone" name="phone" placeholder="+998 90 123 45 67" required autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="trialCourse">Qaysi kursga</label>
+              <select id="trialCourse" name="course" required>
+                <option value="" disabled selected>Kursni tanlang</option>
+                <option value="IT Foundation">IT Foundation</option>
+                <option value="Frontend Development">Frontend Development</option>
+                <option value="Graphic Design + AI">Graphic Design + AI</option>
+                <option value="AI &amp; Digital Skills">AI &amp; Digital Skills</option>
+                <option value="IT Explorer Kids">IT Explorer Kids</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="form-msg" id="trialFormMsg" role="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="trialSubmitBtn">
+              <span class="btn-label">Bepul sinov darsiga yozilish</span>
+            </button>
+            <p class="form-alt">yoki qo'ng'iroq qiling: <a href="tel:+998940450760">+998 94 045 07 60</a></p>
+          </div>
+        </form>
+
+        <div class="trial-success" id="trialSuccess" hidden>
+          <div class="success-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 class="display">Ariza qabul qilindi!</h3>
+          <p>Tez orada siz bilan bog'lanamiz.</p>
+        </div>
+
       </div>
     </div>
   </section>
