@@ -334,6 +334,55 @@
   .quote-card p{ font-size:15px; color:var(--text); }
   .quote-card span{ color:var(--muted-2); font-size:13px; display:block; margin-top:6px; }
 
+  .cert-check-card{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  margin-top:28px;
+  padding:28px 32px;
+  border-radius:20px;
+  background:linear-gradient(135deg, rgba(0,136,204,0.12), rgba(0,136,204,0.04));
+  border:1px solid rgba(0,136,204,0.25);
+}
+.cert-check-icon{
+  color:#0088cc;
+  flex-shrink:0;
+}
+.cert-check-text{ flex:1; min-width:220px; }
+.cert-check-text h3{
+  margin:0 0 6px;
+  font-size:18px;
+  color:#fff;
+}
+.cert-check-text p{
+  margin:0;
+  font-size:14px;
+  opacity:.8;
+  line-height:1.5;
+}
+.cert-check-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 28px;
+  border-radius:50px;
+  background:#0088cc;
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .2s ease, background .2s ease;
+}
+.cert-check-btn:hover{
+  background:#0077b3;
+  transform:translateY(-2px);
+}
+@media (max-width:600px){
+  .cert-check-card{ flex-direction:column; text-align:center; }
+  .cert-check-btn{ width:100%; justify-content:center; }
+}
   /* ---------- MENTORS ---------- */
   .mentor-grid{ display:grid; grid-template-columns:1fr; gap:14px; }
   @media(min-width:640px){ .mentor-grid{ grid-template-columns:repeat(3,1fr); } }
