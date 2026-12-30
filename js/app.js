@@ -79,22 +79,45 @@ form.addEventListener('submit',e=>{e.preventDefault();
 
 /* ---------- Qor ---------- */
 const MONTHS=[11,0,1]; // dekabr, yanvar, fevral
-if(!calm&&MONTHS.includes(new Date().getMonth())){
- const c=$('#snow'),x=c.getContext('2d');let W,H,D,fl=[],last=0;
+if(MONTHS.includes(new Date().getMonth())){
+ const c=$('#snow'),x=c.getContext('2d');let W=0,H=0,D=1,fl=[],last=0,raf=0,mode='';
  const sprite=(col,star)=>{const s=document.createElement('canvas');s.width=s.height=96;const g=s.getContext('2d');g.translate(48,48);
   if(star){g.strokeStyle=col;g.lineWidth=5;g.lineCap='round';for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-42);g.moveTo(0,-20);g.lineTo(-11,-31);g.moveTo(0,-20);g.lineTo(11,-31);g.stroke()}}
   else{const r=g.createRadialGradient(0,0,6,0,0,44);r.addColorStop(0,col);r.addColorStop(.55,col);r.addColorStop(1,col+'00');g.fillStyle=r;g.fillRect(-48,-48,96,96)}return s};
- const set={w:[sprite('#ffffff',0),sprite('#ffffff',1)],b:[sprite('#BCD7F7',0),sprite('#9CC4F2',1)]};
- const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;const n=W<820?26:70;
-  fl=Array.from({length:n},(_,i)=>{const z=i%3;return{x:Math.random()*W,y:Math.random()*H,z,r:[5,8,W<820?18:24][z]*(.8+Math.random()*.5),v:[22,38,58][z]*(.8+Math.random()*.4),a:Math.random()*6,w:(Math.random()-.5)*.8,p:Math.random()*6}})};
- const draw=t=>{const d=Math.min((t-last)/1e3,.05);last=t;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const edge=hero.getBoundingClientRect().bottom-40;
-  for(const f of fl){f.y+=f.v*d;f.a+=f.w*d;const X=f.x+Math.sin(t/1700+f.p)*(8+f.z*9);if(f.y>H+30){f.y=-30;f.x=Math.random()*W}
-   x.save();x.globalAlpha=[.75,.85,.95][f.z];x.translate(X,f.y);x.rotate(f.a);x.drawImage(set[f.y<edge?'w':'b'][+(f.z===2)],-f.r/2,-f.r/2,f.r,f.r);x.restore()}
-  if(!document.hidden)requestAnimationFrame(draw)};
- const start=()=>{size();last=performance.now();requestAnimationFrame(draw)};let ow=innerWidth;
- addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;size()}else{H=innerHeight;c.height=H*D}});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now();requestAnimationFrame(draw)}});
- document.readyState==='complete'?start():addEventListener('load',start);
+ /* w — keng ekranda hero ustida, b — oq fon ustida, m — telefon uçun küçliroq kök */
+ const set={w:[sprite('#ffffff',0),sprite('#ffffff',1)],b:[sprite('#A6CBF5',0),sprite('#86B6EE',1)],m:[sprite('#7FB2EC',0),sprite('#5B9BE0',1)]};
+ /* reduced-motion: qor öçmaydi, faqat kam sonli, mayda, juda sekin va tebranmasdan tuşadi */
+ const conf=()=>{const m=W<820;
+  return calm?{k:'calm',n:14,r:[6,8,11],v:[8,11,14],o:[.7,.78,.85],sway:0,spin:0}
+             :{k:m?'mob':'wide',n:m?30:70,r:m?[9,14,22]:[5,8,24],v:[22,38,58],o:[.8,.88,.95],sway:1,spin:1}};
+ const build=()=>{const q=conf();mode=q.k;
+  fl=Array.from({length:q.n},(_,i)=>{const z=i%3;return{x:Math.random()*W,y:Math.random()*H,z,
+   r:q.r[z]*(.8+Math.random()*.5),v:q.v[z]*(.8+Math.random()*.4),o:q.o[z],
+   a:q.spin?Math.random()*6:0,w:q.spin?(Math.random()-.5)*.8:0,s:q.sway?1:0,p:Math.random()*6}})};
+ /* ölçamni canvasning özidan olamiz: telefonda brauzer paneli yaşiringanda ham töğri çiqadi */
+ const measure=()=>{const b=c.getBoundingClientRect();
+  const w=Math.round(b.width)||innerWidth||document.documentElement.clientWidth||320;
+  const h=Math.round(b.height)||innerHeight||document.documentElement.clientHeight||480;
+  D=Math.min(devicePixelRatio||1,2);
+  if(w===W&&h===H)return false;
+  W=w;H=h;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(H*D));return true};
+ const fit=()=>{measure();if(mode!==conf().k||!fl.length)build();else for(const f of fl){if(f.x>W)f.x=Math.random()*W;if(f.y>H+30)f.y=Math.random()*H}};
+ const draw=t=>{raf=0;const d=Math.min((t-last)/1e3,.05);last=t;
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  const edge=hero.getBoundingClientRect().bottom-40,narrow=W<820;
+  for(const f of fl){f.y+=f.v*d;f.a+=f.w*d;const X=f.s?f.x+Math.sin(t/1700+f.p)*(8+f.z*9):f.x;
+   if(f.y>H+30){f.y=-30;f.x=Math.random()*W}
+   x.save();x.globalAlpha=f.o;x.translate(X,f.y);if(f.a)x.rotate(f.a);
+   x.drawImage((narrow?set.m:f.y<edge?set.w:set.b)[+(f.z===2)],-f.r/2,-f.r/2,f.r,f.r);x.restore()}
+  if(!document.hidden)raf=requestAnimationFrame(draw)};
+ const run=()=>{if(raf)return;last=performance.now();raf=requestAnimationFrame(draw)};
+ const start=()=>{fit();run()};
+ let rt=0;const onResize=()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();run()},120);fit()};
+ addEventListener('resize',onResize);addEventListener('orientationchange',onResize);
+ if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
+ addEventListener('pageshow',()=>{fit();run()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else run()});
+ document.readyState==='complete'?start():addEventListener('load',start,{once:true});
 }
 
 /* ---------- Meta Pixel (sahifa yuklangandan keyin) ---------- */
