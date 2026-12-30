@@ -17,6 +17,7 @@ try {
 }
 
 const COURSES = [
+  'AI bilan dasturlaş',
   'IT Foundation',
   'Frontend Development',
   'Graphic Design + AI',
@@ -103,7 +104,7 @@ module.exports = async (req, res) => {
   }
 
   const text =
-    '🆕 <b>Yangi ariza — Bepul sinov darsi</b>\n\n' +
+    '🆕 <b>Yangi ariza — Bepul darsga yoziliş</b>\n\n' +
     '👤 Ism: ' + escapeHtml(name) + '\n' +
     '📞 Tel: ' + escapeHtml(phone) + '\n' +
     '📚 Kurs: ' + escapeHtml(course) + '\n' +
